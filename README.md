@@ -11,7 +11,7 @@ Turns the cooking station into a full cookbook, right inside the game's own cook
 - **Every recipe in the station list.** Vanilla only lists recipes you have already learned. Quick Cookbook lists all cooking recipes and tags the ones you don't know yet with **new**. You can turn this off if you prefer to discover them yourself.
 - **Cookbook panel** right of the cooking grid:
   - **Backpack**: looks at what you are carrying right now.
-  - **Picked**: an ingredient grid where you choose ingredients by hand (left-click +1, right-click -1). Use it to plan what to loot, or to see what a single ingredient is good for.
+  - **Picked**: an ingredient grid (what you have comes first) where you choose ingredients by hand (left-click +1, right-click -1). Use it to plan what to loot, or to see what a single ingredient is good for.
   - **All** / **Ready** / **1 missing** / **Uses**: every recipe, what you can cook now, what is one ingredient away, or every recipe that uses your ingredients.
   - Best matches come first, with a count of the recipes shown.
   - Hover an ingredient to see its name and how many you carry or have picked.

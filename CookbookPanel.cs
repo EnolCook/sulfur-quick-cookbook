@@ -192,7 +192,32 @@ namespace QuickCookbook
 
             countText.text = shownCount >= 0 ? L.Format("count", shownCount) : "";
             foreach (var c in cells) c.Refresh();
+            SortCells();
             RefreshHint();
+        }
+
+        /// What you have first (picked, then backpack), the rest after; alphabetical inside each group
+        /// (cells is kept in alphabetical order, the sort is stable).
+        private void SortCells()
+        {
+            var order = new List<PickerCell>(cells.Count);
+            for (int rank = 0; rank < 3; rank++)
+                foreach (var c in cells)
+                    if (Rank(c.Id) == rank) order.Add(c);
+            bool moved = false;
+            for (int i = 0; i < order.Count; i++)
+            {
+                if (order[i].transform.GetSiblingIndex() == i) continue;
+                order[i].transform.SetSiblingIndex(i);
+                moved = true;
+            }
+            if (moved && pickerScroll != null) pickerScroll.verticalNormalizedPosition = 1f;
+        }
+
+        private static int Rank(ItemId id)
+        {
+            if (Cookbook.Source == Source.Picked && Cookbook.PickedCount(id) > 0) return 0;
+            return Cookbook.InventoryCount(id) > 0 ? 1 : 2;
         }
 
         private void RefreshHint()
@@ -570,6 +595,7 @@ namespace QuickCookbook
     {
         private CookbookPanel panel;
         private ItemId id;
+        public ItemId Id => id;
         private Image bg;
         private Image[] frame;
         private Image icon;

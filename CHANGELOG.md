@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+The ingredient picker lists what you have first: in Backpack mode the ingredients you carry, in Picked mode your picks then what you carry. The rest follows in alphabetical order.
+
 ## 0.2.0
 
 - Fixed: the cookbook panel could fail to build (the game keeps a few recipes that point to removed items), which left a dead, half-drawn box in the middle of the screen and filled the log with errors. Recipes with missing items are now skipped, and every cookbook patch falls back to the game's own behaviour if something goes wrong.
