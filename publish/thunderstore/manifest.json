@@ -1,6 +1,5 @@
 {
   "name": "Quick_Cookbook",
-  "version_number": "0.1.0",
   "website_url": "https://github.com/EnolCook/sulfur-quick-cookbook",
   "description": "The cooking station becomes a cookbook: every recipe, filters by backpack or hand-picked ingredients (ready / one missing / uses), best matches first, and one-click quick cook. Uses the game's own UI.",
   "dependencies": [

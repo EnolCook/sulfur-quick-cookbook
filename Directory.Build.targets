@@ -1,19 +1,16 @@
 <Project>
   <!--
-    Single source of truth for the version: thunderstore/manifest.json of each mod.
-    It feeds the assembly version and a generated PluginInfo class used by [BepInPlugin].
+    The version lives in the .csproj (<Version>). It feeds the assembly version and a generated
+    PluginInfo class used by [BepInPlugin]; publish/package.py reads it for every mod site.
   -->
   <PropertyGroup>
-    <ManifestPath>$(MSBuildProjectDirectory)\thunderstore\manifest.json</ManifestPath>
-    <ManifestText Condition="Exists('$(ManifestPath)')">$([System.IO.File]::ReadAllText('$(ManifestPath)'))</ManifestText>
-    <Version Condition="'$(ManifestText)' != ''">$([System.Text.RegularExpressions.Regex]::Match($(ManifestText), '"version_number"\s*:\s*"([0-9.]+)"').Groups[1].Value)</Version>
     <PluginInfoFile>$(IntermediateOutputPath)PluginInfo.g.cs</PluginInfoFile>
-    <DevDeployDir>$(BepInExDir)\plugins\$(ThunderstoreName)-dev</DevDeployDir>
+    <DevDeployDir>$(BepInExDir)\plugins\$(AssemblyName)-dev</DevDeployDir>
   </PropertyGroup>
 
-  <Target Name="GeneratePluginInfo" BeforeTargets="CoreCompile" Inputs="$(ManifestPath);$(MSBuildProjectFullPath)" Outputs="$(PluginInfoFile)">
+  <Target Name="GeneratePluginInfo" BeforeTargets="CoreCompile" Inputs="$(MSBuildProjectFullPath)" Outputs="$(PluginInfoFile)">
     <ItemGroup>
-      <_PI Include="// generated from thunderstore/manifest.json" />
+      <_PI Include="// generated from the .csproj" />
       <_PI Include="namespace $(RootNamespace)" />
       <_PI Include="{" />
       <_PI Include="    internal static class PluginInfo" />

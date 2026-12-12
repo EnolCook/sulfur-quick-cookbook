@@ -1,4 +1,4 @@
-"""Thunderstore icon (256x256) composed from the game's own sprites, on the game's item-card panel.
+"""Mod icon (256x256, assets/icon.png) composed from the game's own sprites, on the game's item-card panel.
 
 Needs UnityPy and Pillow: pip install UnityPy pillow, then python scripts/make_icons.py
 Sprites are read straight from the installed game; nothing extracted is committed.
@@ -85,7 +85,7 @@ def cookbook(sp):
 
 
 def main():
-    out = ROOT / "thunderstore" / "icon.png"
+    out = ROOT / "assets" / "icon.png"
     cookbook(load_sprites()).resize((256, 256), Image.LANCZOS).save(out, optimize=True)
     print("wrote", out)
 
