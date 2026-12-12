@@ -90,7 +90,9 @@ def pack_thunderstore(mod, site_dir):
         z.writestr("README.md", mod.readme())
         z.writestr("CHANGELOG.md", mod.changelog)
         z.write(mod.icon, "icon.png")
-        z.write(mod.dll, mod.dll.name)
+        # BepInEx layout from the Thunderstore wiki ("packaging your mods"): the plugin goes in plugins/,
+        # which the mod manager installs to BepInEx/plugins/<Team>-<Package>/.
+        z.write(mod.dll, "plugins/" + mod.dll.name)
     return out
 
 
