@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>QuickCookbook</AssemblyName>
+    <RootNamespace>QuickCookbook</RootNamespace>
+    <ThunderstoreName>Quick_Cookbook</ThunderstoreName>
+    <PluginGuid>enol.sulfur.quickcookbook</PluginGuid>
+    <PluginDisplayName>Quick Cookbook</PluginDisplayName>
+  </PropertyGroup>
+</Project>

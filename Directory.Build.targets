@@ -1,0 +1,42 @@
+<Project>
+  <!--
+    Single source of truth for the version: thunderstore/manifest.json of each mod.
+    It feeds the assembly version and a generated PluginInfo class used by [BepInPlugin].
+  -->
+  <PropertyGroup>
+    <ManifestPath>$(MSBuildProjectDirectory)\thunderstore\manifest.json</ManifestPath>
+    <ManifestText Condition="Exists('$(ManifestPath)')">$([System.IO.File]::ReadAllText('$(ManifestPath)'))</ManifestText>
+    <Version Condition="'$(ManifestText)' != ''">$([System.Text.RegularExpressions.Regex]::Match($(ManifestText), '"version_number"\s*:\s*"([0-9.]+)"').Groups[1].Value)</Version>
+    <PluginInfoFile>$(IntermediateOutputPath)PluginInfo.g.cs</PluginInfoFile>
+    <DevDeployDir>$(BepInExDir)\plugins\$(ThunderstoreName)-dev</DevDeployDir>
+  </PropertyGroup>
+
+  <Target Name="GeneratePluginInfo" BeforeTargets="CoreCompile" Inputs="$(ManifestPath);$(MSBuildProjectFullPath)" Outputs="$(PluginInfoFile)">
+    <ItemGroup>
+      <_PI Include="// generated from thunderstore/manifest.json" />
+      <_PI Include="namespace $(RootNamespace)" />
+      <_PI Include="{" />
+      <_PI Include="    internal static class PluginInfo" />
+      <_PI Include="    {" />
+      <_PI Include="        public const string Guid = &quot;$(PluginGuid)&quot;%3B" />
+      <_PI Include="        public const string Name = &quot;$(PluginDisplayName)&quot;%3B" />
+      <_PI Include="        public const string Version = &quot;$(Version)&quot;%3B" />
+      <_PI Include="    }" />
+      <_PI Include="}" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(PluginInfoFile)" Overwrite="true" Lines="@(_PI)" />
+  </Target>
+  <Target Name="IncludePluginInfo" BeforeTargets="CoreCompile" DependsOnTargets="GeneratePluginInfo">
+    <ItemGroup>
+      <Compile Include="$(PluginInfoFile)" />
+      <FileWrites Include="$(PluginInfoFile)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Debug builds go straight into the Gale profile, in their own "-dev" folder. -->
+  <Target Name="DeployToGale" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug' And '$(NoDeploy)' != 'true'">
+    <MakeDir Directories="$(DevDeployDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DevDeployDir)" />
+    <Message Importance="high" Text="Deployed $(AssemblyName) $(Version) to $(DevDeployDir)" />
+  </Target>
+</Project>
