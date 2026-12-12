@@ -13,8 +13,6 @@ namespace QuickCookbook
         internal static ConfigEntry<bool> ShowUnlearned;
         internal static ConfigEntry<bool> LearnOnQuickCook;
         internal static ConfigEntry<string> NewRecipeTag;
-        internal static ConfigEntry<bool> PanelOnLeft;
-        internal static ConfigEntry<float> PanelWidth;
         internal static ConfigEntry<float> PanelOffsetX;
         internal static ConfigEntry<float> PanelOffsetY;
         internal static ConfigEntry<bool> DumpUi;
@@ -30,10 +28,9 @@ namespace QuickCookbook
             NewRecipeTag = Config.Bind("Recipes", "UnlearnedTag", "",
                 "Small tag shown next to recipes you have not learned yet. Empty = default (\"new\", follows the game language), \"-\" = no tag.");
 
-            PanelOnLeft = Config.Bind("Panel", "OnLeft", true, "Place the cookbook panel on the left of the recipe list (false = right).");
-            PanelWidth = Config.Bind("Panel", "Width", 300f, "Panel width in UI units.");
-            PanelOffsetX = Config.Bind("Panel", "OffsetX", 0f, "Extra horizontal offset.");
-            PanelOffsetY = Config.Bind("Panel", "OffsetY", 0f, "Extra vertical offset.");
+            PanelOffsetX = Config.Bind("Panel", "OffsetX", 0f,
+                "Extra horizontal offset of the cookbook panel (it sits right of the cooking grid by default).");
+            PanelOffsetY = Config.Bind("Panel", "OffsetY", 0f, "Extra vertical offset of the cookbook panel.");
 
             DumpUi = Config.Bind("Debug", "DumpCraftUiOnce", false,
                 "Write the cooking UI hierarchy and a screenshot to BepInEx/QuickCookbook-dump the first time a station opens.");

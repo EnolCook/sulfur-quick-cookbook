@@ -36,17 +36,44 @@ namespace QuickCookbook
         public static bool IsCookingStation(CraftingStation st) =>
             st != null && st.craftingType != CraftingType.Enchantments;
 
-        /// Every distinct item used as an ingredient in a cooking recipe, sorted by localized name.
+        /// The item behind an id, or null. The game's item database has empty slots (removed items)
+        /// that some recipes still point to, and GetAsset() returns null for those.
+        public static ItemDefinition Def(ItemId id)
+        {
+            if (!id.IsValid) return null;
+            try { return id.GetAsset(); }
+            catch { return null; }
+        }
+
+        public static string Name(ItemId id)
+        {
+            var d = Def(id);
+            return d != null ? d.LocalizedDisplayName ?? d.name : "";
+        }
+
+        /// A recipe the cookbook can show and cook: craftable, and every item in it still exists.
+        public static bool IsUsable(RecipeData r)
+        {
+            if (!r.canBeCrafted || r.itemsNeeded == null || Def(r.createsItem) == null) return false;
+            foreach (var ing in r.itemsNeeded)
+                if (Def(ing.item) == null) return false;
+            return true;
+        }
+
+        /// Every distinct item used as an ingredient in a usable cooking recipe, sorted by localized name.
         public static List<ItemId> AllIngredients()
         {
             if (ingredientCache != null) return ingredientCache;
             var set = new HashSet<ItemId>();
             foreach (var r in CookingRecipes)
-                if (r.canBeCrafted && r.itemsNeeded != null)
+                if (IsUsable(r))
                     foreach (var ing in r.itemsNeeded)
-                        if (ing.item != ItemId.None) set.Add(ing.item);
-            ingredientCache = new List<ItemId>(set);
-            ingredientCache.Sort((a, b) => string.Compare(a.GetAsset().LocalizedDisplayName, b.GetAsset().LocalizedDisplayName, System.StringComparison.CurrentCultureIgnoreCase));
+                        set.Add(ing.item);
+            var list = new List<ItemId>(set);
+            var names = new Dictionary<ItemId, string>();
+            foreach (var id in list) names[id] = Name(id);
+            list.Sort((a, b) => string.Compare(names[a], names[b], System.StringComparison.CurrentCultureIgnoreCase));
+            ingredientCache = list;
             return ingredientCache;
         }
 
@@ -57,7 +84,8 @@ namespace QuickCookbook
         {
             invSnapshot.Clear();
             var ui = StaticInstance<UIManager>.Instance;
-            var bag = ui.PlayerBackpackGrid;
+            var bag = ui != null ? ui.PlayerBackpackGrid : null;
+            if (bag == null) return;
             var station = ui.ServiceStationGrid;
             foreach (var id in AllIngredients())
             {
